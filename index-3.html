@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOOTLIST — Today's Hottest Picks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#150E2B;
+    --bg-panel:#1F1440;
+    --bg-panel-2:#291A54;
+    --pink:#FF3D81;
+    --yellow:#F9E543;
+    --teal:#00E5B4;
+    --text:#F5F3FF;
+    --muted:#B8AED9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg-deep);
+    color:var(--text);
+    font-family:'Space Grotesk', sans-serif;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+
+  /* ---------- TICKER ---------- */
+  .ticker-wrap{
+    background:var(--yellow);
+    color:var(--bg-deep);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:8px 0;
+    border-bottom:3px solid var(--bg-deep);
+  }
+  .ticker{
+    display:inline-block;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    font-size:0.8rem;
+    letter-spacing:0.05em;
+    animation:scroll-left 24s linear infinite;
+  }
+  .ticker span{ margin-right:2.5rem; }
+  @keyframes scroll-left{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:1.25rem 2rem;
+    max-width:1200px;
+    margin:0 auto;
+    flex-wrap:wrap;
+    gap:1rem;
+  }
+  .logo{
+    font-family:'Anton', sans-serif;
+    font-size:1.8rem;
+    letter-spacing:0.02em;
+    color:var(--text);
+  }
+  .logo span{ color:var(--pink); }
+  .cat-pills{
+    display:flex;
+    gap:0.6rem;
+    flex-wrap:wrap;
+  }
+  .cat-pills a{
+    font-size:0.8rem;
+    font-weight:700;
+    padding:0.4rem 0.9rem;
+    border:2px solid var(--bg-panel-2);
+    border-radius:999px;
+    color:var(--muted);
+    transition:all 0.2s ease;
+  }
+  .cat-pills a:hover, .cat-pills a:focus-visible{
+    border-color:var(--teal);
+    color:var(--teal);
+    outline:none;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    max-width:1200px;
+    margin:0 auto;
+    padding:3.5rem 2rem 4rem;
+    position:relative;
+  }
+  .hero h1{
+    font-family:'Anton', sans-serif;
+    font-size:clamp(2.8rem, 8vw, 6rem);
+    line-height:0.95;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+  }
+  .hero h1 .line2{
+    color:var(--bg-deep);
+    -webkit-text-stroke:2px var(--pink);
+    display:block;
+  }
+  .hero p{
+    max-width:520px;
+    margin-top:1.5rem;
+    color:var(--muted);
+    font-size:1.05rem;
+    line-height:1.6;
+  }
+  .hero-cta{
+    display:inline-block;
+    margin-top:2rem;
+    background:var(--pink);
+    color:var(--bg-deep);
+    font-weight:700;
+    padding:0.9rem 1.8rem;
+    border-radius:8px;
+    font-size:1rem;
+    box-shadow:6px 6px 0 var(--yellow);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .hero-cta:hover, .hero-cta:focus-visible{
+    transform:translate(-3px,-3px);
+    box-shadow:9px 9px 0 var(--yellow);
+    outline:none;
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{
+    max-width:1200px;
+    margin:0 auto;
+    padding:2.5rem 2rem;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:1rem;
+    margin-bottom:1.75rem;
+    border-bottom:3px solid var(--bg-panel-2);
+    padding-bottom:0.75rem;
+  }
+  .section-head h2{
+    font-family:'Anton', sans-serif;
+    font-size:clamp(1.6rem, 4vw, 2.4rem);
+    text-transform:uppercase;
+  }
+  .section-head .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;
+    color:var(--teal);
+    background:rgba(0,229,180,0.1);
+    padding:0.25rem 0.6rem;
+    border-radius:4px;
+  }
+
+  /* ---------- GRID ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+    gap:1.5rem;
+  }
+  .card{
+    background:var(--bg-panel);
+    border-radius:14px;
+    padding:1.25rem;
+    position:relative;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+    border:2px solid var(--bg-panel-2);
+  }
+  .card:hover, .card:focus-within{
+    transform:rotate(-1deg) translateY(-6px);
+    box-shadow:0 12px 0 var(--bg-panel-2);
+  }
+  .badge{
+    position:absolute;
+    top:-10px;
+    right:1rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.65rem;
+    font-weight:700;
+    padding:0.3rem 0.6rem;
+    border-radius:5px;
+    transform:rotate(4deg);
+  }
+  .badge.bestseller{ background:var(--pink); color:var(--bg-deep); }
+  .badge.trending{ background:var(--teal); color:var(--bg-deep); }
+  .badge.new{ background:var(--yellow); color:var(--bg-deep); }
+
+  .thumb{
+    height:130px;
+    border-radius:10px;
+    margin-bottom:1rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2.8rem;
+  }
+  .card h3{
+    font-size:1rem;
+    margin-bottom:0.4rem;
+    line-height:1.3;
+  }
+  .meta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:1rem;
+  }
+  .price{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    color:var(--yellow);
+    font-size:1.1rem;
+  }
+  .stars{
+    color:var(--teal);
+    font-size:0.8rem;
+  }
+  .shop-btn{
+    display:block;
+    text-align:center;
+    background:var(--bg-deep);
+    border:2px solid var(--teal);
+    color:var(--teal);
+    font-weight:700;
+    font-size:0.85rem;
+    padding:0.65rem;
+    border-radius:8px;
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  .shop-btn:hover, .shop-btn:focus-visible{
+    background:var(--teal);
+    color:var(--bg-deep);
+    outline:none;
+  }
+
+  /* ---------- DISCLOSURE / FOOTER ---------- */
+  footer{
+    margin-top:3rem;
+    border-top:3px solid var(--bg-panel-2);
+    padding:2.5rem 2rem 3rem;
+  }
+  .disclosure{
+    max-width:1200px;
+    margin:0 auto 1.5rem;
+    font-size:0.75rem;
+    color:var(--muted);
+    line-height:1.6;
+    font-family:'JetBrains Mono', monospace;
+    background:var(--bg-panel);
+    border-radius:10px;
+    padding:1rem 1.25rem;
+  }
+  .foot-bottom{
+    max-width:1200px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:1rem;
+    color:var(--muted);
+    font-size:0.85rem;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .ticker{ animation:none; }
+    .card:hover{ transform:none; }
+  }
+
+  /* ---------- CHECKOUT MODAL ---------- */
+  .modal-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(10,6,25,0.75);
+    z-index:100;
+    align-items:center;
+    justify-content:center;
+    padding:1rem;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal-box{
+    background:var(--bg-panel);
+    border:2px solid var(--bg-panel-2);
+    border-radius:16px;
+    padding:2rem;
+    max-width:420px;
+    width:100%;
+    position:relative;
+    max-height:90vh;
+    overflow-y:auto;
+  }
+  .modal-close{
+    position:absolute;
+    top:1rem;
+    right:1rem;
+    background:none;
+    border:none;
+    color:var(--muted);
+    font-size:1.6rem;
+    cursor:pointer;
+    line-height:1;
+  }
+  .modal-close:hover{ color:var(--pink); }
+  #modalProductName{
+    font-family:'Anton', sans-serif;
+    font-size:1.4rem;
+    margin-bottom:0.3rem;
+    padding-right:2rem;
+  }
+  .modal-price{
+    color:var(--yellow);
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    margin-bottom:1.5rem;
+  }
+  #checkoutForm label{
+    display:block;
+    font-size:0.8rem;
+    color:var(--muted);
+    margin-bottom:1rem;
+  }
+  #checkoutForm input, #checkoutForm textarea{
+    display:block;
+    width:100%;
+    margin-top:0.4rem;
+    padding:0.7rem;
+    background:var(--bg-deep);
+    border:2px solid var(--bg-panel-2);
+    border-radius:8px;
+    color:var(--text);
+    font-family:'Space Grotesk', sans-serif;
+    font-size:0.9rem;
+  }
+  #checkoutForm input:focus, #checkoutForm textarea:focus{
+    outline:none;
+    border-color:var(--teal);
+  }
+  #checkoutForm textarea{ min-height:70px; resize:vertical; }
+  .pay-btn{
+    width:100%;
+    background:var(--teal);
+    color:var(--bg-deep);
+    font-weight:700;
+    padding:0.9rem;
+    border:none;
+    border-radius:8px;
+    font-size:1rem;
+    cursor:pointer;
+    margin-top:0.5rem;
+  }
+  .pay-btn:hover{ background:var(--pink); }
+  .pay-btn:disabled{ opacity:0.6; cursor:not-allowed; }
+  .checkout-status{
+    font-size:0.8rem;
+    margin-bottom:0.5rem;
+    min-height:1.2em;
+  }
+  .checkout-status.error{ color:var(--pink); }
+  .checkout-status.success{ color:var(--teal); }
+</style>
+</head>
+<body>
+
+<div class="ticker-wrap">
+  <div class="ticker" aria-hidden="true">
+    <span>🔥 TRENDING NOW</span>
+    <span>⚡ NEW DROPS DAILY</span>
+    <span>🛒 CURATED PICKS, NOT RANDOM JUNK</span>
+    <span>🔥 TRENDING NOW</span>
+    <span>⚡ NEW DROPS DAILY</span>
+    <span>🛒 CURATED PICKS, NOT RANDOM JUNK</span>
+    <span>🔥 TRENDING NOW</span>
+    <span>⚡ NEW DROPS DAILY</span>
+    <span>🛒 CURATED PICKS, NOT RANDOM JUNK</span>
+    <span>🔥 TRENDING NOW</span>
+    <span>⚡ NEW DROPS DAILY</span>
+    <span>🛒 CURATED PICKS, NOT RANDOM JUNK</span>
+  </div>
+</div>
+
+<nav>
+  <div class="logo">LOOT<span>LIST</span></div>
+  <div class="cat-pills">
+    <a href="#electronics">Electronics</a>
+    <a href="#home">Home</a>
+    <a href="#beauty">Beauty</a>
+    <a href="#fitness">Fitness</a>
+    <a href="#pets">Pets</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>Stuff worth<span class="line2">buying.</span></h1>
+  <p>No filler, no fake hype — just the picks actually worth your cart. Updated constantly, chosen by hand.</p>
+  <a class="hero-cta" href="#electronics">Start browsing ↓</a>
+</section>
+
+<section class="section" id="electronics">
+  <div class="section-head">
+    <h2>Electronics</h2>
+    <span class="tag">#1 category online</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <span class="badge bestseller">Bestseller</span>
+      <div class="thumb" style="background:rgba(255,61,129,0.15);">🎧</div>
+      <h3>Wireless Noise-Cancelling Headphones</h3>
+      <div class="meta">
+        <span class="price">$79.99</span>
+        <span class="stars">★★★★☆ 4.6</span>
+      </div>
+      <button class="shop-btn buy-btn" data-product="Wireless Noise-Cancelling Headphones" data-price="$79.99" onclick="openCheckout(this)">Buy Now — Pay w/ MoMo →</button>
+    </div>
+
+    <div class="card">
+      <span class="badge trending">Trending</span>
+      <div class="thumb" style="background:rgba(0,229,180,0.15);">📱</div>
+      <h3>Fast-Charge Magnetic Phone Mount</h3>
+      <div class="meta">
+        <span class="price">$24.99</span>
+        <span class="stars">★★★★★ 4.8</span>
+      </div>
+      <button class="shop-btn buy-btn" data-product="Wireless Noise-Cancelling Headphones" data-price="$79.99" onclick="openCheckout(this)">Buy Now — Pay w/ MoMo →</button>
+    </div>
+
+    <div class="card">
+      <span class="badge new">New</span>
+      <div class="thumb" style="background:rgba(249,229,67,0.15);">⌚</div>
+      <h3>Fitness Tracker Smartwatch</h3>
+      <div class="meta">
+        <span class="price">$49.99</span>
+        <span class="stars">★★★★☆ 4.4</span>
+      </div>
+      <button class="shop-btn buy-btn" data-product="Fitness Tracker Smartwatch" data-price="$49.99" onclick="openCheckout(this)">Buy Now — Pay w/ MoMo →</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="home">
+  <div class="section-head">
+    <h2>Home &amp; Kitchen</h2>
+    <span class="tag">everyday upgrades</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <span class="badge bestseller">Bestseller</span>
+      <div class="thumb" style="background:rgba(255,61,129,0.15);">🍳</div>
+      <h3>Nonstick Ceramic Cookware Set</h3>
+      <div class="meta">
+        <span class="price">$89.00</span>
+        <span class="stars">★★★★★ 4.7</span>
+      </div>
+      <button class="shop-btn buy-btn" data-product="Nonstick Ceramic Cookware Set" data-price="$89.00" onclick="openCheckout(this)">Buy Now — Pay w/ MoMo →</button>
+    </div>
+
+    <div class="card">
+      <span class="badge trending">Trending</span>
+      <div class="thumb" style="background:rgba(0,229,180,0.15);">💡</div>
+      <h3>Smart WiFi Plug, 4-Pack</h3>
+      <div class="meta">
+        <span class="price">$19.99</span>
+        <span class="stars">★★★★☆ 4.5</span>
+      </div>
+      <button class="shop-btn buy-btn" data-product="Smart WiFi Plug, 4-Pack" data-price="$19.99" onclick="openCheckout(this)">Buy Now — Pay w/ MoMo →</button>
+    </div>
+
+    <div class="card">
+      <span class="badge new">New</span>
+      <div class="thumb" style="background:rgba(249,229,67,0.15);">🕯️</div>
+      <h3>Aromatherapy Diffuser + Oils</h3>
+      <div class="meta">
+        <span class="price">$27.50</span>
+        <span class="stars">★★★★☆ 4.3</span>
+      </div>
+      <button class="shop-btn buy-btn" data-product="Aromatherapy Diffuser + Oils" data-price="$27.50" onclick="openCheckout(this)">Buy Now — Pay w/ MoMo →</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="beauty">
+  <div class="section-head">
+    <h2>Beauty &amp; Personal Care</h2>
+    <span class="tag">self-care staples</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <span class="badge bestseller">Bestseller</span>
+      <div class="thumb" style="background:rgba(255,61,129,0.15);">🧴</div>
+      <h3>Vitamin C Brightening Serum</h3>
+      <div class="meta">
+        <span class="price">$18.99</span>
+        <span class="stars">★★★★★ 4.6</span>
+      </div>
+      <button class="shop-btn buy-btn" data-product="Vitamin C Brightening Serum" data-price="$18.99" onclick="openCheckout(this)">Buy Now — Pay w/ MoMo →</button>
+    </div>
+
+    <div class="card">
+      <span class="badge trending">Trending</span>
+      <div class="thumb" style="background:rgba(0,229,180,0.15);">💇</div>
+      <h3>Ionic Hair Dryer, Salon-Grade</h3>
+      <div class="meta">
+        <span class="price">$34.99</span>
+        <span class="stars">★★★★☆ 4.5</span>
+      </div>
+      <button class="shop-btn buy-btn" data-product="Ionic Hair Dryer, Salon-Grade" data-price="$34.99" onclick="openCheckout(this)">Buy Now — Pay w/ MoMo →</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="fitness">
+  <div class="section-head">
+    <h2>Fitness</h2>
+    <span class="tag">home workout picks</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <span class="badge trending">Trending</span>
+      <div class="thumb" style="background:rgba(0,229,180,0.15);">🏋️</div>
+      <h3>Adjustable Resistance Bands Set</h3>
+      <div class="meta">
+        <span class="price">$16.99</span>
+        <span class="stars">★★★★★ 4.7</span>
+      </div>
+      <button class="shop-btn buy-btn" data-product="Adjustable Resistance Bands Set" data-price="$16.99" onclick="openCheckout(this)">Buy Now — Pay w/ MoMo →</button>
+    </div>
+
+    <div class="card">
+      <span class="badge new">New</span>
+      <div class="thumb" style="background:rgba(249,229,67,0.15);">🧘</div>
+      <h3>Extra-Thick Yoga Mat</h3>
+      <div class="meta">
+        <span class="price">$22.00</span>
+        <span class="stars">★★★★☆ 4.4</span>
+      </div>
+      <button class="shop-btn buy-btn" data-product="Extra-Thick Yoga Mat" data-price="$22.00" onclick="openCheckout(this)">Buy Now — Pay w/ MoMo →</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="pets">
+  <div class="section-head">
+    <h2>Pet Supplies</h2>
+    <span class="tag">fastest-growing niche</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <span class="badge bestseller">Bestseller</span>
+      <div class="thumb" style="background:rgba(255,61,129,0.15);">🐾</div>
+      <h3>Interactive Treat-Dispensing Toy</h3>
+      <div class="meta">
+        <span class="price">$14.99</span>
+        <span class="stars">★★★★★ 4.8</span>
+      </div>
+      <button class="shop-btn buy-btn" data-product="Interactive Treat-Dispensing Toy" data-price="$14.99" onclick="openCheckout(this)">Buy Now — Pay w/ MoMo →</button>
+    </div>
+
+    <div class="card">
+      <span class="badge trending">Trending</span>
+      <div class="thumb" style="background:rgba(0,229,180,0.15);">🦴</div>
+      <h3>Orthopedic Memory Foam Pet Bed</h3>
+      <div class="meta">
+        <span class="price">$39.99</span>
+        <span class="stars">★★★★☆ 4.6</span>
+      </div>
+      <button class="shop-btn buy-btn" data-product="Orthopedic Memory Foam Pet Bed" data-price="$39.99" onclick="openCheckout(this)">Buy Now — Pay w/ MoMo →</button>
+    </div>
+
+  </div>
+</section>
+
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeCheckout()" aria-label="Close">&times;</button>
+    <h3 id="modalProductName">Product</h3>
+    <p class="modal-price" id="modalProductPrice">$0.00</p>
+    <form id="checkoutForm">
+      <label>Full name
+        <input type="text" id="custName" required placeholder="e.g. Ama Owusu">
+      </label>
+      <label>Email
+        <input type="email" id="custEmail" required placeholder="you@example.com">
+      </label>
+      <label>Phone (MoMo number)
+        <input type="tel" id="custPhone" required placeholder="e.g. 0244000000">
+      </label>
+      <label>Delivery address
+        <textarea id="custAddress" required placeholder="Full address incl. city & region"></textarea>
+      </label>
+      <div id="checkoutStatus" class="checkout-status"></div>
+      <button type="submit" class="pay-btn">Pay with MoMo</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <p class="disclosure">
+    LOOTLIST ships to Ghana and West Africa. Orders are processed within 1-2 business days. Payments are securely handled via Paystack (MTN MoMo, Vodafone Cash, AirtelTigo Money, and cards accepted).
+  </p>
+  <div class="foot-bottom">
+    <span>© 2026 LOOTLIST</span>
+    <span>Built for people who hate scrolling through junk.</span>
+  </div>
+</footer>
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+/* =========================================================
+   LOOTLIST CHECKOUT + ORDER NOTIFICATION SETUP
+   -----------------------------------------------------------
+   REQUIRED — you must fill these in for payments/orders to work:
+
+   1) PAYSTACK_PUBLIC_KEY
+      - Sign up free at https://paystack.com
+      - Dashboard → Settings → API Keys & Webhooks
+      - Copy your PUBLIC key (starts with pk_test_ or pk_live_)
+      - Paste it below. Use pk_test_ while testing, pk_live_ once live.
+
+   2) ORDER_FORWARD_ENDPOINT
+      - Sign up free at https://formspree.io
+      - Create a new form, connect it to YOUR email
+      - Copy the endpoint URL they give you (looks like
+        https://formspree.io/f/xxxxxxx) and paste it below.
+      - Every paid order will auto-email you the customer's name,
+        phone, address, and product — so you can place the matching
+        order with your supplier (AliExpress/CJ Dropshipping/etc.)
+        within minutes. This is the "auto order forwarding" — it
+        notifies you instantly, you still place the supplier order,
+        since no static site can do that final step on its own.
+   ========================================================= */
+  const PAYSTACK_PUBLIC_KEY = "pk_test_REPLACE_WITH_YOUR_KEY";
+  const ORDER_FORWARD_ENDPOINT = "https://formspree.io/f/REPLACE_WITH_YOUR_ID";
+
+  let currentProduct = "";
+  let currentPrice = "";
+
+  function openCheckout(btn){
+    currentProduct = btn.getAttribute('data-product');
+    currentPrice = btn.getAttribute('data-price');
+    document.getElementById('modalProductName').textContent = currentProduct;
+    document.getElementById('modalProductPrice').textContent = currentPrice;
+    document.getElementById('checkoutStatus').textContent = '';
+    document.getElementById('checkoutStatus').className = 'checkout-status';
+    document.getElementById('checkoutModal').classList.add('open');
+  }
+
+  function closeCheckout(){
+    document.getElementById('checkoutModal').classList.remove('open');
+  }
+
+  document.getElementById('checkoutModal').addEventListener('click', function(e){
+    if(e.target === this) closeCheckout();
+  });
+
+  document.getElementById('checkoutForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const status = document.getElementById('checkoutStatus');
+    const payBtn = document.querySelector('.pay-btn');
+
+    if(PAYSTACK_PUBLIC_KEY.includes('REPLACE')){
+      status.textContent = 'Store owner: add your Paystack public key in the code to enable payments.';
+      status.className = 'checkout-status error';
+      return;
+    }
+
+    const name = document.getElementById('custName').value.trim();
+    const email = document.getElementById('custEmail').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+
+    // Convert displayed price (e.g. "$79.99") into kobo/pesewas for Paystack (amount x100).
+    const numericPrice = parseFloat(currentPrice.replace(/[^0-9.]/g, '')) || 0;
+    const amountInSubunit = Math.round(numericPrice * 100);
+
+    payBtn.disabled = true;
+    status.textContent = 'Opening payment window...';
+    status.className = 'checkout-status';
+
+    const handler = PaystackPop.setup({
+      key: PAYSTACK_PUBLIC_KEY,
+      email: email,
+      amount: amountInSubunit,
+      currency: 'GHS', // change to your Paystack account's supported currency if needed
+      channels: ['mobile_money', 'card'],
+      metadata: {
+        custom_fields: [
+          { display_name: "Product", variable_name: "product", value: currentProduct },
+          { display_name: "Phone", variable_name: "phone", value: phone },
+          { display_name: "Address", variable_name: "address", value: address }
+        ]
+      },
+      callback: function(response){
+        status.textContent = 'Payment successful! Sending order details...';
+        status.className = 'checkout-status success';
+        forwardOrder({ name, email, phone, address, product: currentProduct, price: currentPrice, reference: response.reference });
+      },
+      onClose: function(){
+        payBtn.disabled = false;
+        status.textContent = 'Payment window closed.';
+        status.className = 'checkout-status error';
+      }
+    });
+    handler.openIframe();
+  });
+
+  function forwardOrder(order){
+    if(ORDER_FORWARD_ENDPOINT.includes('REPLACE')){
+      console.warn('Set ORDER_FORWARD_ENDPOINT to receive order emails.');
+      return;
+    }
+    fetch(ORDER_FORWARD_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(order)
+    })
+    .then(res => {
+      const status = document.getElementById('checkoutStatus');
+      if(res.ok){
+        status.textContent = 'Order placed! You will be contacted for delivery.';
+        status.className = 'checkout-status success';
+        document.getElementById('checkoutForm').reset();
+        setTimeout(closeCheckout, 2500);
+      } else {
+        status.textContent = 'Payment succeeded but order notification failed — save reference: ' + order.reference;
+        status.className = 'checkout-status error';
+      }
+    })
+    .catch(() => {
+      const status = document.getElementById('checkoutStatus');
+      status.textContent = 'Payment succeeded but order notification failed — save reference: ' + order.reference;
+      status.className = 'checkout-status error';
+    });
+  }
+</script>
+</body>
+</html>
